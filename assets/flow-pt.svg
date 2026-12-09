@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="880" height="260" rx="18" fill="#0f172a"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7dd3fc"/>
+    </marker>
+  </defs>
+
+  <!-- 1 -->
+  <rect x="24" y="36" width="230" height="150" rx="14" fill="#1e293b" stroke="#334155"/>
+  <text x="44" y="70" fill="#7dd3fc" font-size="13" font-weight="600">1 · VOCÊ LIGA</text>
+  <text x="44" y="100" fill="#f8fafc" font-size="18" font-weight="600">Ar-condicionado</text>
+  <text x="44" y="126" fill="#cbd5e1" font-size="14">pelo app, pelo controle</text>
+  <text x="44" y="146" fill="#cbd5e1" font-size="14">ou por uma rotina</text>
+  <text x="44" y="170" fill="#fbbf24" font-size="13">o LED acende sozinho</text>
+
+  <line x1="262" y1="111" x2="318" y2="111" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="290" y="98" fill="#94a3b8" font-size="11" text-anchor="middle">"ligou"</text>
+
+  <!-- 2 -->
+  <rect x="326" y="36" width="230" height="150" rx="14" fill="#1e293b" stroke="#334155"/>
+  <text x="346" y="70" fill="#7dd3fc" font-size="13" font-weight="600">2 · NUVEM SMARTTHINGS</text>
+  <text x="346" y="100" fill="#f8fafc" font-size="18" font-weight="600">A sua regra acorda</text>
+  <text x="346" y="126" fill="#cbd5e1" font-size="14">disparada pelo aviso,</text>
+  <text x="346" y="146" fill="#cbd5e1" font-size="14">espera 3 segundos</text>
+  <text x="346" y="170" fill="#94a3b8" font-size="13">sem consultas, sem PC</text>
+
+  <line x1="564" y1="111" x2="620" y2="111" stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- 3 -->
+  <rect x="628" y="36" width="228" height="150" rx="14" fill="#1e293b" stroke="#334155"/>
+  <text x="648" y="70" fill="#7dd3fc" font-size="13" font-weight="600">3 · DE VOLTA AO AR</text>
+  <text x="648" y="100" fill="#f8fafc" font-size="18" font-weight="600">O seu padrão</text>
+  <text x="648" y="126" fill="#cbd5e1" font-size="14">LED apagado · bipe mudo</text>
+  <text x="648" y="146" fill="#cbd5e1" font-size="14">21 °C · vento médio</text>
+  <text x="648" y="170" fill="#86efac" font-size="13">uns 4 s depois de ligar</text>
+
+  <text x="440" y="226" fill="#94a3b8" font-size="13" text-anchor="middle">Depois você muda o que quiser: a regra só age no instante em que o ar liga.</text>
+</svg>

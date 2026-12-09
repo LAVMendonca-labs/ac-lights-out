@@ -1,0 +1,42 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build app and command line
+        run: |
+          dotnet build src/AcLightsOut/AcLightsOut.csproj -c Release
+          dotnet build src/AcLightsOut.Cli/AcLightsOut.Cli.csproj -c Release
+
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          src/AcLightsOut.Cli/bin/Release/net48/acl.exe --help
+          Start-Process src/AcLightsOut/bin/Release/net48/AcLightsOut.exe -ArgumentList "--render","screenshot.png","en" -Wait
+          if (-not (Test-Path screenshot.png)) { throw "render failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AcLightsOut
+          path: |
+            src/AcLightsOut/bin/Release/net48/AcLightsOut.exe
+            src/AcLightsOut.Cli/bin/Release/net48/acl.exe
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.ref_name }}" src/AcLightsOut/bin/Release/net48/AcLightsOut.exe src/AcLightsOut.Cli/bin/Release/net48/acl.exe --clobber

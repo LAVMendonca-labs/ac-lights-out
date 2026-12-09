@@ -1,0 +1,187 @@
+{
+  "name": "AC Lights Out - Bedroom AC",
+  "actions": [
+    {
+      "if": {
+        "changes": {
+          "equals": {
+            "left": {
+              "device": {
+                "devices": [
+                  "<air-conditioner-device-id>"
+                ],
+                "component": "main",
+                "capability": "switch",
+                "attribute": "switch"
+              }
+            },
+            "right": {
+              "string": "on"
+            }
+          }
+        },
+        "then": [
+          {
+            "sleep": {
+              "duration": {
+                "value": {
+                  "integer": 3
+                },
+                "unit": "Second"
+              }
+            }
+          },
+          {
+            "command": {
+              "devices": [
+                "<air-conditioner-device-id>"
+              ],
+              "commands": [
+                {
+                  "component": "main",
+                  "capability": "execute",
+                  "command": "execute",
+                  "arguments": [
+                    {
+                      "string": "mode/vs/0"
+                    },
+                    {
+                      "map": {
+                        "x.com.samsung.da.options": {
+                          "array": {
+                            "operands": [
+                              {
+                                "string": "Volume_Mute"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "command": {
+              "devices": [
+                "<air-conditioner-device-id>"
+              ],
+              "commands": [
+                {
+                  "component": "main",
+                  "capability": "thermostatCoolingSetpoint",
+                  "command": "setCoolingSetpoint",
+                  "arguments": [
+                    {
+                      "integer": 21
+                    }
+                  ]
+                },
+                {
+                  "component": "main",
+                  "capability": "airConditionerFanMode",
+                  "command": "setFanMode",
+                  "arguments": [
+                    {
+                      "string": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "if": {
+              "equals": {
+                "left": {
+                  "device": {
+                    "devices": [
+                      "<virtual-switch-device-id>"
+                    ],
+                    "component": "main",
+                    "capability": "switch",
+                    "attribute": "switch",
+                    "trigger": "Never"
+                  }
+                },
+                "right": {
+                  "string": "on"
+                }
+              },
+              "then": [
+                {
+                  "command": {
+                    "devices": [
+                      "<air-conditioner-device-id>"
+                    ],
+                    "commands": [
+                      {
+                        "component": "main",
+                        "capability": "execute",
+                        "command": "execute",
+                        "arguments": [
+                          {
+                            "string": "mode/vs/0"
+                          },
+                          {
+                            "map": {
+                              "x.com.samsung.da.options": {
+                                "array": {
+                                  "operands": [
+                                    {
+                                      "string": "Light_Off"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "else": [
+                {
+                  "command": {
+                    "devices": [
+                      "<air-conditioner-device-id>"
+                    ],
+                    "commands": [
+                      {
+                        "component": "main",
+                        "capability": "execute",
+                        "command": "execute",
+                        "arguments": [
+                          {
+                            "string": "mode/vs/0"
+                          },
+                          {
+                            "map": {
+                              "x.com.samsung.da.options": {
+                                "array": {
+                                  "operands": [
+                                    {
+                                      "string": "Light_On"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
