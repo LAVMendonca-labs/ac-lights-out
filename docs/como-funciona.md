@@ -91,6 +91,8 @@ Dentro de regras, os argumentos dos comandos são operandos com tipo. A chamada 
 ]
 ```
 
+O tipo do operando importa. Mandar a opção como `{"string": "Light_On"}` ou como um `map` aninhado salva normalmente na API de regras, mas nada acontece quando a regra roda (veja o [tópico da Comunidade SmartThings](https://community.smartthings.com/t/keep-the-light-display-off-when-ac-turns-on/283628), onde essas variações foram testadas). Precisa ser um operando `array`, como acima.
+
 O `"trigger": "Never"` no operando do interruptor virtual faz com que mexer na preferência não dispare a regra sozinho; ele só é lido quando o ar liga.
 
 Cria-se com `POST /v1/rules?locationId=…` e atualiza-se com `PUT /v1/rules/{id}?locationId=…`. A API informa `executionLocation: "Cloud"` e `ownerType: "Location"` para ela.

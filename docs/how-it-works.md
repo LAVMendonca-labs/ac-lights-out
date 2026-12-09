@@ -91,6 +91,8 @@ Inside rules, command arguments are typed operands. The `execute` call becomes:
 ]
 ```
 
+The operand type matters. Sending the option as `{"string": "Light_On"}` or as a nested `map` saves fine in the Rules API, but nothing happens when the rule runs (see the [SmartThings Community thread](https://community.smartthings.com/t/keep-the-light-display-off-when-ac-turns-on/283628), where those variants were tried). It has to be an `array` operand, as above.
+
 `"trigger": "Never"` on the virtual switch operand means flipping the preference doesn't run the rule by itself; it is only read when the AC turns on.
 
 Create it with `POST /v1/rules?locationId=…`, update with `PUT /v1/rules/{id}?locationId=…`. The API reports `executionLocation: "Cloud"` and `ownerType: "Location"` for it.
