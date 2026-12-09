@@ -41,6 +41,8 @@ Tem gente pedindo solução há anos:
 
 O AC Lights Out salva uma **regra do SmartThings** na sua própria conta. Ela mora na nuvem da Samsung e é disparada pelo aviso de "liguei" que o próprio ar manda. Por isso funciona de qualquer jeito que você ligar o ar: pelo app, pelo controle ou por uma rotina. Nada fica rodando no seu PC ou celular.
 
+<p align="center"><img src="assets/screenshot-pt.png" width="560" alt="Janela do AC Lights Out: token, ar-condicionado e as configurações aplicadas ao ligar"></p>
+
 Medido num aparelho de verdade:
 
 | Teste | Ar ligou | LED | Resultado |
@@ -50,23 +52,46 @@ Medido num aparelho de verdade:
 | LED apagado + 21 °C + vento médio | 11:32:28 | apagou às 11:32:32, já em 21 °C e médio | ✅ |
 | LED aceso à mão com o ar já ligado | — | continuou aceso | ✅ a regra nunca briga com você |
 
-## Como usar (5 minutos)
+## Passo a passo
 
-### 1. Baixe o app
+> **App portátil.** O AC Lights Out é um único `.exe`: não instala nada e não grava nada no seu PC. As configurações ficam na sua conta SmartThings, então você pode apagar o arquivo depois e a automação continua funcionando.
 
-Baixe o `AcLightsOut.exe` em [Releases](../../releases/latest). Windows 10 ou 11, sem instalar nada: ele usa o .NET Framework que já vem no Windows. O arquivo ainda não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações → Executar assim mesmo**.
+**Antes de começar**
 
-### 2. Gere um token do SmartThings
+- Windows 10 ou 11
+- O seu ar-condicionado Samsung já aparece no app **SmartThings**, na sua conta Samsung
+- Uns 5 minutos
 
-Abra [account.smartthings.com/tokens](https://account.smartthings.com/tokens), entre com a sua conta Samsung e clique em **Gerar novo token**.
+---
+
+### Passo 1. Baixe o app
+
+1. Abra [Releases](../../releases/latest) e baixe o **`AcLightsOut.exe`**.
+2. Salve onde quiser: Área de Trabalho, Downloads, um pen drive.
+3. Dê dois cliques. O arquivo ainda não tem assinatura digital, então o Windows pode mostrar *"O Windows protegeu o computador"*: clique em **Mais informações → Executar assim mesmo**.
+
+Quer olhar antes? Rode `AcLightsOut.exe --demo`: a janela abre com dados de exemplo e nada é enviado ao SmartThings.
+
+---
+
+### Passo 2. Gere um token do SmartThings
+
+O token deixa o app conversar com a sua conta SmartThings. Ele nunca é salvo e vence sozinho em 24 horas.
+
+**2.1** Abra [account.smartthings.com/tokens](https://account.smartthings.com/tokens), entre com a sua conta Samsung e clique em **Gerar novo token**.
 
 <p align="center"><img src="assets/token-1-generate.png" alt="Página de tokens do SmartThings com o botão Gerar novo token destacado"></p>
 
-Dê qualquer nome e marque **todas as caixas** de **Dispositivos**, **Localizações** e **Rules**. Não precisa de mais nada. Depois clique em **Gerar Token** e copie na hora: a página só mostra o token uma vez.
+**2.2** Escreva qualquer nome e marque **todas as caixas** de **Dispositivos**, **Localizações** e **Rules**. Não precisa de mais nada. Clique em **Gerar Token**.
 
 <p align="center"><img src="assets/token-2-permissions.png" alt="Formulário de novo token com as permissões de Dispositivos, Localizações e Rules marcadas"></p>
 
+**2.3** Copie o token na hora: a página só mostra uma vez.
+
 <p align="center"><img src="assets/token-3-copy.png" alt="Token gerado: copie na hora, ele só aparece uma vez (token escondido neste print)"></p>
+
+<details>
+<summary>Quais permissões o app usa, exatamente, e para quê</summary>
 
 | Grupo de permissões (como aparece na página) | Escopos que ele libera | Para que o app usa |
 |---|---|---|
@@ -75,22 +100,76 @@ Dê qualquer nome e marque **todas as caixas** de **Dispositivos**, **Localizaç
 | Rules: read, write, execute | `r:rules:*` `w:rules:*` `x:rules:*` | salvar, atualizar e remover a automação |
 
 Marcar todas as caixas da página também funciona; o app só usa essas.
+</details>
 
-O token vence em 24 horas. Tudo bem: você só precisa dele enquanto muda as configurações. A automação continua rodando depois.
+---
 
-### 3. Conecte e escolha o seu padrão
+### Passo 3. Conecte
 
-Abra o app, cole o token e clique em **Conectar**. Escolha o que o ar deve fazer sempre que ligar e clique em **Salvar e deixar fixo**. Pronto: pode fechar o app.
+Cole o token no app e clique em **Conectar**.
 
-<p align="center"><img src="assets/screenshot-pt.png" width="560" alt="Janela do AC Lights Out: token, ar-condicionado e as configurações aplicadas ao ligar"></p>
+<p align="center"><img src="assets/guide/app-1-connect-pt.png" alt="Cartão Conectar: cole o token e clique em Conectar"></p>
 
-Quer olhar antes de gerar um token? Rode `AcLightsOut.exe --demo`: a janela abre com dados de exemplo e nada é enviado ao SmartThings.
+---
 
-Se o app achar outra automação que já mexe no LED desse ar (por exemplo, uma feita à mão seguindo um fórum), ele mostra um aviso e um botão para removê-la, para as duas não brigarem.
+### Passo 4. Escolha o ar-condicionado
 
-### Trocar a preferência do LED sem token
+O app lista todos os ares da sua conta e mostra o estado atual: ligado, modo, temperatura, vento, LED e bipe.
 
-Escolha **LED / visor → Escolher no app SmartThings (interruptor)**. Ao salvar, aparece no app SmartThings um interruptor chamado "*seu ar*: LED aceso ao ligar". Desligado, o ar liga com o LED apagado; ligado, liga com o LED aceso. Troque quando quiser, sem token e sem PC.
+<p align="center"><img src="assets/guide/app-2-device-pt.png" alt="Cartão Ar-condicionado: escolha o aparelho; um aviso amarelo aparece se existir uma regra antiga do LED"></p>
+
+Se você já tinha feito uma automação de LED à mão (por exemplo, seguindo um fórum), o app encontra e mostra um aviso amarelo. Clique em **Remover a outra** para as duas regras não brigarem.
+
+---
+
+### Passo 5. Escolha o que acontece ao ligar
+
+Escolha só o que importa para você e deixe o resto em **Não mudar**. A lista completa está em [O que dá para escolher](#o-que-dá-para-escolher).
+
+<p align="center"><img src="assets/guide/app-3-settings-pt.png" alt="Cartão de configurações: LED, bipe, modo, modo especial, temperatura, velocidade e direção do vento, espera"></p>
+
+A escolha mais comum: **LED / visor → Apagado**. Inclua temperatura e velocidade do vento se o seu ar sempre volta com valores que você não gosta.
+
+---
+
+### Passo 6. Salve
+
+Clique em **Salvar e deixar fixo**. O rodapé confirma com *"Salvo! Vale na próxima vez que o ar ligar."* Pode fechar o app.
+
+<p align="center"><img src="assets/guide/app-4-save-pt.png" alt="Barra de ações: clique em Salvar e deixar fixo"></p>
+
+**Aplicar agora** manda as mesmas configurações para o ar na hora, o que ajuda a conferir se o seu modelo aceita.
+
+---
+
+### Passo 7. Teste
+
+Desligue e ligue o ar de novo, pelo app, pelo controle ou por uma rotina. O LED acende por um instante e apaga uns 4 segundos depois, e o resto do seu padrão é aplicado.
+
+---
+
+### Opcional: trocar a preferência do LED pelo celular
+
+No Passo 5, escolha **LED / visor → Escolher no app SmartThings (interruptor)** e salve. Aparece no app SmartThings, no mesmo cômodo do ar, um interruptor chamado *"seu ar: LED aceso ao ligar"*:
+
+| Interruptor | Quando o ar liga |
+|---|---|
+| Desligado | LED apagado |
+| Ligado | LED aceso |
+
+Troque quando quiser, sem token e sem PC.
+
+---
+
+### Problemas comuns
+
+| Você vê | O que fazer |
+|---|---|
+| *Token inválido ou vencido* | O token vale 24 horas. Gere outro (Passo 2). |
+| *O token não tem permissão* | Gere um token novo marcando todas as caixas de Dispositivos, Localizações e Rules. |
+| *Nenhum ar-condicionado encontrado* | O ar precisa aparecer no app SmartThings, na mesma conta Samsung. |
+| O LED continua acendendo | Clique em **Aplicar agora** com o ar ligado. Se o LED não apagar, o seu modelo pode usar outro comando: [abra uma issue](../../issues/new) com o modelo. |
+| *O Windows protegeu o computador* | Clique em **Mais informações → Executar assim mesmo**. |
 
 ## O que dá para escolher
 

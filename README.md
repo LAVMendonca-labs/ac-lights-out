@@ -41,6 +41,8 @@ People have been asking for a fix for years:
 
 AC Lights Out saves a **SmartThings rule** in your own account. It lives in Samsung's cloud and is triggered by the AC's own "I turned on" event, so it works however you turn the AC on: the app, the remote or a routine. Nothing keeps running on your PC or phone.
 
+<p align="center"><img src="assets/screenshot-en.png" width="560" alt="AC Lights Out window: token, air conditioner, and the settings applied at power-on"></p>
+
 Measured on a real unit:
 
 | Test | AC turned on | Display | Result |
@@ -50,23 +52,46 @@ Measured on a real unit:
 | Display off + 21 °C + fan medium | 11:32:28 | off at 11:32:32, already 21 °C and medium | ✅ |
 | Display turned on by hand while the AC was running | — | stayed on | ✅ the rule never fights you |
 
-## Get started (5 minutes)
+## Step-by-step guide
 
-### 1. Download the app
+> **Portable app.** AC Lights Out is a single `.exe`: nothing to install, nothing written to your PC. Your settings live in your SmartThings account, so you can delete the file afterwards and the automation keeps working.
 
-Grab `AcLightsOut.exe` from [Releases](../../releases/latest). Windows 10 or 11, nothing to install: it uses the .NET Framework that ships with Windows. The file is not code-signed yet, so Windows may show "Windows protected your PC": click **More info → Run anyway**.
+**Before you start**
 
-### 2. Create a SmartThings token
+- Windows 10 or 11
+- Your Samsung air conditioner already shows up in the **SmartThings** app, on your Samsung account
+- About 5 minutes
 
-Open [account.smartthings.com/tokens](https://account.smartthings.com/tokens), sign in with your Samsung account and click **Generate new token**.
+---
+
+### Step 1. Download the app
+
+1. Open [Releases](../../releases/latest) and download **`AcLightsOut.exe`**.
+2. Save it anywhere: Desktop, Downloads, a USB stick.
+3. Double-click it. The file is not code-signed yet, so Windows may show *"Windows protected your PC"*: click **More info → Run anyway**.
+
+Want to look around first? Run `AcLightsOut.exe --demo`: the window opens with sample data and nothing is sent to SmartThings.
+
+---
+
+### Step 2. Create a SmartThings token
+
+The token lets the app talk to your SmartThings account. It is never stored and expires by itself after 24 hours.
+
+**2.1** Open [account.smartthings.com/tokens](https://account.smartthings.com/tokens), sign in with your Samsung account and click **Generate new token**.
 
 <p align="center"><img src="assets/token-1-generate.png" alt="SmartThings personal access tokens page with the Generate new token button highlighted"></p>
 
-Give it any name and tick **every box** under **Devices**, **Locations** and **Rules**. Nothing else is needed. Then click **Generate token** and copy it right away: the page shows it only once.
+**2.2** Type any name, then tick **every box** under **Devices**, **Locations** and **Rules**. Nothing else is needed. Click **Generate token**.
 
 <p align="center"><img src="assets/token-2-permissions.png" alt="New token form with Devices, Locations and Rules permissions ticked"></p>
 
+**2.3** Copy the token right away: the page shows it only once.
+
 <p align="center"><img src="assets/token-3-copy.png" alt="Token created: copy it right away, it is shown only once (token hidden in this screenshot)"></p>
+
+<details>
+<summary>Exactly which permissions are used, and why</summary>
 
 | Permission group (as shown on the page) | Scopes it grants | Why the app needs it |
 |---|---|---|
@@ -75,22 +100,76 @@ Give it any name and tick **every box** under **Devices**, **Locations** and **R
 | Rules: read, write, execute | `r:rules:*` `w:rules:*` `x:rules:*` | save, update and remove the automation |
 
 Ticking every box on the page also works; the app only uses these.
+</details>
 
-Tokens expire after 24 hours. That's fine: you only need one while you are changing settings. The automation itself keeps running afterwards.
+---
 
-### 3. Connect and choose your defaults
+### Step 3. Connect
 
-Open the app, paste the token, click **Connect**. Pick what the AC should do every time it turns on and click **Save and keep it**. Done: you can close the app.
+Paste the token into the app and click **Connect**.
 
-<p align="center"><img src="assets/screenshot-en.png" width="560" alt="AC Lights Out window: token, air conditioner, and the settings applied at power-on"></p>
+<p align="center"><img src="assets/guide/app-1-connect-en.png" alt="Connect card: paste the token and click Connect"></p>
 
-Want to look around before creating a token? Run `AcLightsOut.exe --demo`: the window fills with sample data and nothing is sent to SmartThings.
+---
 
-If the app finds another automation that already changes the display of that AC (for example one you made by hand following a forum post), it shows a warning and a button to remove it, so the two don't fight.
+### Step 4. Pick your air conditioner
 
-### Change the display preference without a token
+The app lists every air conditioner in your account and shows its current state: power, mode, temperature, fan, display and beep.
 
-Choose **Display light → Pick in the SmartThings app (switch)**. Saving adds a switch called "*your AC*: display on at power-on" to the SmartThings app. Off means the AC starts dark; on means it starts lit. Flip it whenever you like, with no token and no PC.
+<p align="center"><img src="assets/guide/app-2-device-en.png" alt="Air conditioner card: pick the unit; a yellow warning appears if an old display rule exists"></p>
+
+If you made a display automation by hand before (for example from a forum post), the app finds it and shows a yellow warning. Click **Remove it** so the two rules don't fight.
+
+---
+
+### Step 5. Choose what happens at power-on
+
+Pick only what you care about and leave the rest on **Don't change**. The full list is in [What you can set](#what-you-can-set).
+
+<p align="center"><img src="assets/guide/app-3-settings-en.png" alt="Settings card: display, beep, mode, special mode, temperature, fan speed, air direction, wait"></p>
+
+The most common choice: **Display light → Off**. Add a temperature and fan speed if your AC keeps coming back with values you don't like.
+
+---
+
+### Step 6. Save
+
+Click **Save and keep it**. The footer confirms with *"Saved! Applies next time the AC turns on."* You can close the app now.
+
+<p align="center"><img src="assets/guide/app-4-save-en.png" alt="Action bar: click Save and keep it"></p>
+
+**Apply now** sends the same settings to the AC immediately, which is handy to check that your model accepts them.
+
+---
+
+### Step 7. Try it
+
+Turn the AC off and on again, from the app, the remote or a routine. The display lights up for a moment, then goes dark about 4 seconds later, and your other defaults are applied.
+
+---
+
+### Optional: change the display preference from your phone
+
+In Step 5, choose **Display light → Pick in the SmartThings app (switch)** and save. A switch called *"your AC: display on at power-on"* appears in the SmartThings app, in the same room as the AC:
+
+| Switch | When the AC turns on |
+|---|---|
+| Off | display off |
+| On | display on |
+
+Flip it whenever you like, with no token and no PC.
+
+---
+
+### Troubleshooting
+
+| You see | What to do |
+|---|---|
+| *Invalid or expired token* | Tokens last 24 hours. Create a new one (Step 2). |
+| *The token lacks permissions* | Create a new token with every box under Devices, Locations and Rules ticked. |
+| *No air conditioners found* | The AC must appear in the SmartThings app under the same Samsung account. |
+| The display still lights up | Click **Apply now** with the AC on. If the display doesn't turn off, your model may use a different command: please [open an issue](../../issues/new) with your model. |
+| *Windows protected your PC* | Click **More info → Run anyway**. |
 
 ## What you can set
 

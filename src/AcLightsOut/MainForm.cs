@@ -72,6 +72,10 @@ namespace AcLightsOut
         private readonly SelectBox _delay = new SelectBox();
         private readonly Label _hint = Note();
         private Card _settingsCard;
+        private Card _connectCard;
+        private Card _deviceCard;
+        private Control _actionBar;
+        private Control _fieldsGrid;
 
         // Actions and footer
         private readonly PillButton _save = new PillButton(PillKind.Primary);
@@ -148,8 +152,10 @@ namespace AcLightsOut
             stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             body.Controls.Add(stack);
 
-            stack.Controls.Add(BuildConnectCard(), 0, 0);
-            stack.Controls.Add(BuildDeviceCard(), 0, 1);
+            _connectCard = BuildConnectCard();
+            _deviceCard = BuildDeviceCard();
+            stack.Controls.Add(_connectCard, 0, 0);
+            stack.Controls.Add(_deviceCard, 0, 1);
             _settingsCard = BuildSettingsCard();
             _settingsCard.Margin = new Padding(0);
             stack.Controls.Add(_settingsCard, 0, 2);
@@ -157,7 +163,8 @@ namespace AcLightsOut
             // Fill first, then the docked edges: WinForms lays out docking from the last control added.
             Controls.Add(body);
             Controls.Add(BuildHeader());
-            Controls.Add(BuildActionBar());
+            _actionBar = BuildActionBar();
+            Controls.Add(_actionBar);
             AcceptButton = _connect;
         }
 
@@ -306,6 +313,7 @@ namespace AcLightsOut
             AddField(fields, 1, 3, _delayLabel, _delay);
             grid.Controls.Add(fields, 0, 2);
             grid.SetColumnSpan(fields, 2);
+            _fieldsGrid = fields;
 
             _hint.Margin = new Padding(0, Theme.S(12), 0, 0);
             grid.Controls.Add(_hint, 0, 3);
@@ -946,8 +954,29 @@ namespace AcLightsOut
 
         // ---------- screenshots for the README ----------
 
+        /// <summary>Where each part of the window is, in client coordinates, for the setup guide screenshots.</summary>
+        public Dictionary<string, Rectangle> GuideRects()
+        {
+            var parts = new Dictionary<string, Control>
+            {
+                { "connectCard", _connectCard }, { "deviceCard", _deviceCard }, { "settingsCard", _settingsCard },
+                { "actionBar", _actionBar }, { "token", _token }, { "connect", _connect }, { "devices", _devices },
+                { "chips", _chips }, { "conflict", _conflict }, { "fields", _fieldsGrid }, { "save", _save },
+                { "donate", _donate }
+            };
+            var result = new Dictionary<string, Rectangle>();
+            foreach (var part in parts)
+            {
+                if (part.Value != null && part.Value.Visible)
+                {
+                    result[part.Key] = RectangleToClient(part.Value.RectangleToScreen(part.Value.ClientRectangle));
+                }
+            }
+            return result;
+        }
+
         /// <summary>Fills the window with sample data (no account needed) to produce screenshots.</summary>
-        public void LoadDemo(bool showDonate)
+        public void LoadDemo(bool showDonate, bool showConflict = false)
         {
             _demo = true;
             _token.Box.Text = "demo-token-demo";
@@ -972,6 +1001,10 @@ namespace AcLightsOut
             _state.SupportedOscillations.AddRange(DefaultDirection);
             _info = new AutomationInfo();
             _info.AppRule = new Dictionary<string, object>();
+            if (showConflict)
+            {
+                _info.OtherDisplayRules.Add(new Dictionary<string, object> { { "name", Strings.T("demoOldRule") } });
+            }
             FillSettingChoices();
             ShowSettings(new PowerOnSettings { Display = DisplayChoice.Off, Beep = BeepChoice.Off, Temperature = 20, FanMode = "low", Oscillation = "all" });
             UpdateChips();
